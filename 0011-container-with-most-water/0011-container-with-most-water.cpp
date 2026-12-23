@@ -5,11 +5,11 @@ public:
         int left = 0, right = n-1;
 
         while(left < right){
-            int curr = min(height[left], height[right]) * (right - left);
-            ans = max(ans, curr);
+            int h = min(height[left], height[right]);
+            ans = max(ans, h * (right - left));
 
-            if(height[left] < height[right]) left++;
-            else right--;
+            while (left < right && height[left] <= h) left++;
+            while (left < right && height[right] <= h) right--;
         }
         return ans;
     }
